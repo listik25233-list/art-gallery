@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtVision</title>
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=YOUR_API_KEY&lang=ru_RU" type="text/javascript"></script>
+</head>
+<body class="container">
+    <header class=" header">
+    <div class="header-inner">
+        <div class="logo">ArtVision</div>
+        <nav class="main-nav">
+            <a href="#exhibitions" class="nav-link">Выставки</a>
+            <a href="#collection" class="nav-link">Коллекция</a>
+            <a href="#events" class="nav-link">События</a>
+            <a href="#visit" class="nav-link">Посетителям</a>
+            <a href="#contact" class="nav-link">Контакты</a>
+        </nav>
+        <div class="header-actions">
+            <button class="btn-tickets">Купить билеты</button>
+            <div class="language-switcher">EN/RU</div>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active" data-bg="url(images/art-studia-stol-polnyi-materialov.jpg)">
+                <div class="hero-content">
+                    <h1 class="hero-title">Современное искусство</h1>
+                    <p class="hero-subtitle">Откройте для себя мир актуального искусства</p>
+                    <button class="hero-btn">Узнать больше</button>
+                </div>
+                <div class="hero-bg"></div>
+            </div>
+            <div class="hero-slide" data-bg="url(images/hudoznik-s-cvetovoi-palitroi.jpg)">
+                <div class="hero-content">
+                    <h1 class="hero-title">Классическая живопись</h1>
+                    <p class="hero-subtitle">Шедевры мирового искусства в нашей коллекции</p>
+                    <button class="hero-btn">Смотреть коллекцию</button>
+                </div>
+                <div class="hero-bg"></div>
+            </div>
+            <div class="hero-slide" data-bg="url(images/naturmort-lakokrasocnyh-materialov.jpg)">
+                <div class="hero-content">
+                    <h1 class="hero-title">Скульптура и инсталляции</h1>
+                    <p class="hero-subtitle">Трёхмерные произведения искусства</p>
+                    <button class="hero-btn">Посетить выставку</button>
+                </div>
+                <div class="hero-bg"></div>
+            </div>
+        </div>
+        <div class="hero-navigation">
+            <button class="nav-dot active" data-slide="0"></button>
+            <button class="nav-dot" data-slide="1"></button>
+            <button class="nav-dot" data-slide="2"></button>
+        </div>
+        <button class="hero-arrow hero-arrow-prev">‹</button>
+        <button class="hero-arrow hero-arrow-next">›</button>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-category="all">Все</button>
+            <button class="filter-btn" data-category="paintings">Живопись</button>
+            <button class="filter-btn" data-category="sculpture">Скульптура</button>
+            <button class="filter-btn" data-category="modern">Современное</button>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item" data-category="paintings">
+                <img src="images/art-studia-stol-polnyi-materialov.jpg" alt="Студия художника">
+                <div class="gallery-item-content">
+                    <h3>Студия художника</h3>
+                    <p>Рабочее место современного художника</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="paintings">
+                <img src="images/hudoznik-s-cvetovoi-palitroi.jpg" alt="Художник с палитрой">
+                <div class="gallery-item-content">
+                    <h3>Художник с палитрой</h3>
+                    <p>Классическая живопись маслом</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="sculpture">
+                <img src="images/naturmort-lakokrasocnyh-materialov.jpg" alt="Натюрморт">
+                <div class="gallery-item-content">
+                    <h3>Натюрморт</h3>
+                    <p>Композиция с красками и кистями</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="modern">
+                <img src="images/art-studia-stol-polnyi-materialov.jpg" alt="Современное искусство">
+                <div class="gallery-item-content">
+                    <h3>Современное искусство</h3>
+                    <p>Экспериментальные техники</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="paintings">
+                <img src="images/hudoznik-s-cvetovoi-palitroi.jpg" alt="Портрет">
+                <div class="gallery-item-content">
+                    <h3>Портрет</h3>
+                    <p>Традиционная портретная живопись</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="sculpture">
+                <img src="images/naturmort-lakokrasocnyh-materialov.jpg" alt="Абстракция">
+                <div class="gallery-item-content">
+                    <h3>Абстракция</h3>
+                    <p>Современная скульптурная композиция</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="map">
+        <div class="map-container">
+            <div id="map" class="yandex-map"></div>
+        </div>
+    </section>
+</main>
+</body>
+<script src="js/slider.js"></script>
+<script src="js/lightbox.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/main.js"></script>
+</html>
