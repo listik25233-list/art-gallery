@@ -1,4 +1,3 @@
-// Слайдер
 var slideNumber = 0;
 var allSlides = document.querySelectorAll('.hero-slide');
 var allDots = document.querySelectorAll('.nav-dot');

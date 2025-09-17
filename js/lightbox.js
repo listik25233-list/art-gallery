@@ -1,50 +1,42 @@
-// Лайтбокс
-var isOpen = false;
 
-function openLightbox(imgSrc) {
-    isOpen = true;
-    
-    // Создаем лайтбокс
-    var lightbox = document.getElementById('lightbox');
+var lightbox = null;
+
+function openLightbox(src) {
     if (!lightbox) {
-        makeLightbox();
-        lightbox = document.getElementById('lightbox');
-    }
-    
-    // Показываем картинку
-    var img = lightbox.querySelector('.lightbox-image');
-    img.src = imgSrc;
-    
-    // Показываем лайтбокс
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
+        lightbox = document.createElement('div');
+        lightbox.id = 'lightbox';
+        lightbox.style.position = 'fixed';
+        lightbox.style.top = '0';
+        lightbox.style.left = '0';
+        lightbox.style.right = '0';
+        lightbox.style.bottom = '0';
+        lightbox.style.background = 'rgba(0, 0, 0, 0.8)';
+        lightbox.style.display = 'flex';
+        lightbox.style.alignItems = 'center';
+        lightbox.style.justifyContent = 'center';
+        lightbox.style.zIndex = '9999';
 
-function makeLightbox() {
-    var html = '<div class="lightbox" id="lightbox">' +
-        '<div class="lightbox-overlay"></div>' +
-        '<div class="lightbox-content">' +
-        '<button class="lightbox-close">&times;</button>' +
-        '<img class="lightbox-image" src="" alt="">' +
-        '</div>' +
-        '</div>';
-    
-    var div = document.createElement('div');
-    div.innerHTML = html;
-    var lightbox = div.firstElementChild;
+        var img = document.createElement('img');
+        img.style.maxWidth = '90%';
+        img.style.maxHeight = '90%';
+        img.alt = '';
+        lightbox.appendChild(img);
+
+        lightbox.onclick = function() {
+            closeLightbox();
+        };
+        img.onclick = function(e) {
+            e.stopPropagation();
+        };
+    }
+
+    var image = lightbox.querySelector('img');
+    image.src = src;
     document.body.appendChild(lightbox);
-    
-    // Кнопка закрытия
-    var closeBtn = lightbox.querySelector('.lightbox-close');
-    var overlay = lightbox.querySelector('.lightbox-overlay');
-    
-    closeBtn.onclick = closeLightbox;
-    overlay.onclick = closeLightbox;
 }
 
 function closeLightbox() {
-    isOpen = false;
-    var lightbox = document.getElementById('lightbox');
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
+    if (lightbox && lightbox.parentNode) {
+        lightbox.parentNode.removeChild(lightbox);
+    }
 }
